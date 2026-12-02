@@ -2,319 +2,332 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121a24">
-<title>Kantor Mandiri Anthony</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kantor Anthony">
+<title>Kantor Anthony</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Kantor Mandiri: kantor pixel yang mengatur agen di GitHub langsung dari HP.
-   Halaman ini tidak berisi data pribadi. Data dibaca dari repo private Anda memakai token yang tersimpan di HP ini saja. */
-:root{color-scheme:dark;--floor:#121a24;--wall:#1b2633;--tile:#203042;--line:#2e3f52;--ink:#e9eef3;--muted:#9aaabb;--lamp:#f2c14e;--good:#5fd08a;--warn:#f0a35e;--idle:#7f8fa3;--bad:#e46b6b;
-  --display:"Silkscreen",ui-monospace,monospace;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--floor);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;padding-bottom:96px;
+/* Kantor Anthony: satu pintu untuk semua agen & aplikasi. Halaman ini tidak berisi data pribadi;
+   data & aplikasi pribadi dibaca dari repo private memakai token yang tersimpan di perangkat ini saja. */
+:root{color-scheme:dark;--floor:#121a24;--wall:#1b2633;--tile:#1d2b3b;--line:#2e3f52;--ink:#e9eef3;--muted:#9aaabb;--lamp:#f2c14e;--good:#5fd08a;--bad:#e46b6b;
+  --display:"Silkscreen",ui-monospace,monospace;--body:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--floor);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;
   background-image:linear-gradient(var(--tile) 1px,transparent 1px),linear-gradient(90deg,var(--tile) 1px,transparent 1px);background-size:32px 32px}
-.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,14px) 24px;display:grid;gap:16px}
-header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
-h1{font:400 clamp(24px,5vw,38px)/1.05 var(--display);margin:0;text-wrap:balance}
-h1 span{color:var(--lamp)}
-.sub{color:var(--muted);margin:6px 0 0;font-size:15px}
-.clock{font-family:var(--mono);background:var(--wall);border:2px solid var(--line);padding:6px 10px;border-radius:4px;font-size:14px;white-space:nowrap}
-.clock b{color:var(--lamp);font-weight:500}
-.stats{display:flex;flex-wrap:wrap;gap:8px}
-.stat{background:var(--wall);border:2px solid var(--line);border-radius:4px;padding:6px 12px;display:flex;gap:8px;align-items:baseline}
-.stat b{font:400 20px var(--display)}.stat span{color:var(--muted);font-size:13px}
-.sync{font-size:14px;color:var(--muted);margin:0}.sync.err{color:var(--bad)}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
-.room{background:var(--wall);border:3px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.room h2{font:400 15px var(--display);margin:0;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:3px solid var(--line)}
-.room h2 small{font:13px var(--body);color:var(--muted)}
-.scene{position:relative;background:#0b1118}
-.scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-.hit{position:absolute;top:22%;height:70%;background:none;border:0;cursor:pointer;border-radius:4px;padding:0}
-.hit:focus-visible{outline:2px solid var(--lamp)}
-.list{padding:8px;display:grid;gap:6px}
-.row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(8,12,18,.5);border:2px solid #2a394a;border-radius:4px;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer;min-height:48px}
-.row:hover,.row:focus-visible{border-color:var(--lamp);outline:none}
-.row .t{flex:1;display:grid}.row .t b{font-weight:600;font-size:15px}.row .t span{font-size:13px;color:var(--muted)}
-.empty{color:var(--muted);font-size:14px;padding:4px 4px 8px}
-.pill{border-radius:3px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
-.on{background:rgba(95,208,138,.15);color:var(--good);border:1px solid rgba(95,208,138,.5)}
-.off{background:rgba(127,143,163,.13);color:var(--idle);border:1px solid rgba(127,143,163,.5)}
-.run{background:rgba(242,193,78,.15);color:var(--lamp);border:1px solid rgba(242,193,78,.5)}
-.dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,15,22,.96) 35%);z-index:10}
-.btn{font:600 16px var(--body);border-radius:6px;border:2px solid var(--lamp);background:var(--lamp);color:#1b1406;padding:10px 18px;min-height:48px;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(4vw,14px) 40px;display:grid;gap:18px}
+h1{font:400 clamp(26px,6vw,40px)/1.05 var(--display);margin:0}h1 span{color:var(--lamp)}
+.sub{color:var(--muted);margin:4px 0 0;font-size:15px}
+h2{font:400 14px var(--display);color:var(--muted);margin:6px 0 -6px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{display:grid;gap:6px;justify-items:start;text-align:left;background:var(--wall);border:3px solid var(--line);border-radius:8px;padding:14px;color:var(--ink);font:inherit;cursor:pointer;min-height:118px;box-shadow:0 4px 0 #0a1018}
+.tile:hover,.tile:focus-visible{border-color:var(--lamp);outline:none}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1018}
+.tile .ic{font-size:34px;line-height:1}
+.tile b{font:400 15px var(--display)}
+.tile small{color:var(--muted);font-size:13px;line-height:1.35}
+.btn{font:600 16px var(--body);border-radius:6px;border:2px solid var(--lamp);background:var(--lamp);color:#1b1406;padding:10px 16px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.ghost{background:var(--wall);color:var(--ink);border-color:var(--line)}
-.btn.danger{background:transparent;color:var(--bad);border-color:rgba(228,107,107,.6)}
 .btn:disabled{opacity:.55;cursor:wait}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-dialog{border:3px solid var(--line);border-radius:8px;background:var(--wall);color:var(--ink);padding:0;width:min(560px,94vw);max-height:88vh}
-dialog::backdrop{background:rgba(4,7,11,.7)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:3px solid var(--line);position:sticky;top:0;background:var(--wall);z-index:1}
-.dh h3{font:400 17px var(--display);margin:0}
-.x{background:none;border:0;color:var(--ink);font-size:26px;width:44px;height:44px;cursor:pointer}
-.db{padding:14px 16px 18px;display:grid;gap:12px}.db p{margin:0}
-.kv{display:grid;grid-template-columns:8.5em 1fr;gap:4px 10px;font-size:15px}.kv dt{color:var(--muted)}.kv dd{margin:0}
+.card{background:var(--wall);border:3px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px}
+.card p{margin:0}
 label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
-input,select,textarea{font:16px var(--body);color:var(--ink);background:#101822;border:2px solid var(--line);border-radius:4px;padding:10px;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--lamp);outline:none}
-textarea{min-height:120px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea,select{font:16px var(--body);color:var(--ink);background:#101822;border:2px solid var(--line);border-radius:6px;padding:10px;width:100%}
+input:focus,textarea:focus{border-color:var(--lamp);outline:none}
 .note{font-size:13px;color:var(--muted)}
-.msg{font-size:14px;padding:8px 10px;border-radius:4px;background:rgba(95,208,138,.12);color:var(--good)}
-.msg.err{background:rgba(228,107,107,.12);color:var(--bad)}
-.lap{white-space:pre-wrap;font-size:14px;background:#101822;border:2px solid var(--line);border-radius:4px;padding:10px;max-height:320px;overflow:auto}
-.setup{max-width:560px;margin:8vh auto;background:var(--wall);border:3px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px}
-.setup ol{margin:0;padding-left:20px;font-size:15px}
-.rules{font-size:13px;color:var(--muted);border-left:3px solid var(--lamp);padding-left:10px}
-@media(max-width:600px){.two{grid-template-columns:1fr}.kv{grid-template-columns:7em 1fr}}
+.msg{font-size:14px;padding:8px 10px;border-radius:6px;background:rgba(95,208,138,.12);color:var(--good)}.msg.err{background:rgba(228,107,107,.12);color:var(--bad)}
+.top{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--wall);border-bottom:3px solid var(--line);position:sticky;top:0;z-index:2}
+.top h3{font:400 16px var(--display);margin:0;flex:1}
+.back{background:none;border:2px solid var(--line);color:var(--ink);border-radius:6px;font:600 15px var(--body);padding:6px 12px;min-height:40px;cursor:pointer}
+.view{position:fixed;inset:0;background:var(--floor);z-index:5;display:flex;flex-direction:column}
+.view .body{flex:1;overflow:auto;padding:14px max(4vw,14px) 30px}
+.inner{max-width:760px;margin:0 auto;display:grid;gap:14px}
+/* chat */
+.chat{flex:1;overflow:auto;padding:14px max(4vw,12px);display:flex;flex-direction:column;gap:10px}
+.b{max-width:min(620px,88%);padding:10px 12px;border-radius:10px;white-space:pre-wrap;word-wrap:break-word;font-size:15.5px}
+.b.me{align-self:flex-end;background:#2b4a6b}.b.ai{align-self:flex-start;background:var(--wall);border:2px solid var(--line)}
+.b img{max-width:100%;border-radius:6px;display:block;margin-top:6px}
+.b .dl{display:inline-block;margin-top:6px;color:var(--lamp);font-size:14px}
+.comp{display:flex;gap:8px;align-items:flex-end;padding:10px max(4vw,12px) max(10px,env(safe-area-inset-bottom));background:var(--wall);border-top:3px solid var(--line)}
+.comp textarea{min-height:46px;max-height:140px;resize:none}
+.icb{min-width:46px;min-height:46px;border-radius:6px;border:2px solid var(--line);background:#101822;color:var(--ink);font-size:20px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 max(4vw,12px) 8px}
+.chip{border:2px solid var(--line);background:#101822;color:var(--ink);border-radius:999px;padding:5px 11px;font:14px var(--body);cursor:pointer}
+.chip.on{border-color:var(--lamp);color:var(--lamp)}
+.thumbs{display:flex;gap:6px;padding:0 max(4vw,12px) 6px}.thumbs img{height:56px;border-radius:6px;border:2px solid var(--line)}
+/* app frame */
+#frameView iframe{flex:1;border:0;width:100%;background:#fff}
+.floatback{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;background:rgba(18,26,36,.88);color:#fff;border:2px solid var(--lamp);border-radius:999px;padding:6px 12px;font:600 14px var(--body);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.big{font:400 clamp(24px,7vw,34px) var(--display);color:var(--lamp)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.down{color:var(--bad)}
+.lap{white-space:pre-wrap;font-size:14px;background:#101822;border:2px solid var(--line);border-radius:6px;padding:10px;max-height:360px;overflow:auto}
 </style>
 </head>
 <body>
-<div id="setup" class="setup" hidden>
-  <h1>Kantor <span>Mandiri</span></h1>
-  <p>Sambungkan sekali ke repo GitHub Anda. Token hanya disimpan di perangkat ini.</p>
-  <ol>
-    <li>Buka <b>github.com › Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</b>.</li>
-    <li>Repository access: <b>Only select repositories</b> › pilih repo kantor Anda.</li>
-    <li>Permissions: <b>Contents: Read and write</b> dan <b>Actions: Read and write</b>.</li>
-    <li>Klik Generate, salin token, lalu tempel di bawah.</li>
-  </ol>
-  <label>Repo<input id="sRepo" value="AnthonyLimas/Anthony-Office" autocomplete="off"></label>
-  <label>Folder kantor di repo<input id="sDir" value="Kantor Mandiri" autocomplete="off"></label>
-  <label>Token GitHub<input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-  <div id="sMsg" hidden></div>
-  <button class="btn" id="sSave" type="button">Sambungkan</button>
+
+<!-- ============ SETUP ============ -->
+<div class="wrap" id="setup" hidden>
+  <h1>Kantor <span>Anthony</span></h1>
+  <div class="card">
+    <p><b>Sambungkan sekali di perangkat ini.</b> Kedua kunci hanya disimpan di HP/laptop ini.</p>
+    <label>1. Token GitHub (untuk portofolio, kantor & aplikasi pribadi)<input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <label>2. Kunci Gemini (untuk Dokter, Designer, Juru Bahasa) — boleh diisi nanti<input id="sGem" type="password" autocomplete="off" placeholder="AQ… / AIza…"></label>
+    <p class="note">Kunci Gemini gratis: aistudio.google.com › Get API key.</p>
+    <div id="sMsg" hidden></div>
+    <button class="btn" id="sSave" type="button">Masuk kantor</button>
+  </div>
 </div>
 
-<div class="wrap" id="app" hidden>
-  <header>
-    <div>
-      <h1>Kantor <span>Mandiri</span></h1>
-      <p class="sub">Ketuk karakter untuk detail. Agen jalan sendiri di GitHub setiap jam, laporan masuk ke Telegram.</p>
-    </div>
-    <div class="clock" id="clock">WIB <b>--:--</b></div>
-  </header>
-  <div class="stats" id="stats"></div>
-  <p class="sync" id="sync">Memuat kantor…</p>
-  <div class="rooms" id="rooms"></div>
-  <p class="rules">Aturan emas: agen hanya membaca data publik dan memberi informasi. Tidak ada transaksi, tidak ada private key.</p>
-  <p class="note"><button class="btn ghost" id="logout" type="button">Putuskan dari perangkat ini</button></p>
+<!-- ============ HOME ============ -->
+<div class="wrap" id="home" hidden>
+  <header><h1>Kantor <span>Anthony</span></h1><p class="sub" id="hello">Ketuk yang mau dipakai.</p></header>
+  <h2>AGEN PRIBADI</h2>
+  <div class="grid">
+    <button class="tile" data-go="dokter"><span class="ic">🩺</span><b>Dokter</b><small>Tanya gejala, kirim foto atau hasil lab</small></button>
+    <button class="tile" data-go="designer"><span class="ic">🎨</span><b>Designer</b><small>Edit foto, caption, ide konten & video</small></button>
+    <button class="tile" data-go="app:juru"><span class="ic">🗣️</span><b>Juru Bahasa</b><small>Mandarin · Inggris · Indonesia</small></button>
+  </div>
+  <h2>UANG</h2>
+  <div class="grid">
+    <button class="tile" data-go="porto"><span class="ic">📈</span><b>Portofolio</b><small>Total kekayaan & update harga</small></button>
+    <button class="tile" data-go="ct:rh"><span class="ic">🤖</span><b>Copy RH</b><small>Copy trade Robinhood Chain</small></button>
+    <button class="tile" data-go="ct:sol"><span class="ic">☀️</span><b>Copy Solana</b><small>Copy trade Solana</small></button>
+    <button class="tile" data-go="ct:ely"><span class="ic">🛡️</span><b>Elysium</b><small>Radar pool LP aman</small></button>
+    <button class="tile" data-go="kantor"><span class="ic">🏢</span><b>Kantor Agen</b><small>Agen otomatis & laporan Telegram</small></button>
+  </div>
+  <h2>HIBURAN</h2>
+  <div class="grid">
+    <button class="tile" data-go="app:mtag"><span class="ic">👾</span><b>Monster Tag</b><small>Arena Monster Tag</small></button>
+    <button class="tile" data-go="app:msaku"><span class="ic">🎲</span><b>Monster Saku</b><small>Ular tangga monster</small></button>
+    <button class="tile" data-go="app:smash"><span class="ic">🏸</span><b>SMASH!</b><small>Skor badminton</small></button>
+  </div>
+  <p class="note"><button class="btn ghost" id="setBtn" type="button">⚙️ Pengaturan</button></p>
 </div>
 
-<div class="dock" id="dock" hidden>
-  <button class="btn" id="addBtn" type="button">+ Tambah Agen</button>
-  <button class="btn ghost" id="refBtn" type="button">↻ Muat ulang</button>
+<!-- ============ CHAT (Dokter / Designer) ============ -->
+<div class="view" id="chatView" hidden>
+  <div class="top"><button class="back" data-back>← Kantor</button><h3 id="chatTitle">Agen</h3><button class="back" id="chatMore" type="button">⋯</button></div>
+  <div class="chat" id="chat"></div>
+  <div class="chips" id="chips"></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="comp">
+    <button class="icb" id="attach" type="button" aria-label="Lampirkan foto">📷</button>
+    <input type="file" id="file" accept="image/*,application/pdf" multiple hidden>
+    <textarea id="txt" rows="1" placeholder="Tulis di sini…"></textarea>
+    <button class="btn" id="send" type="button">Kirim</button>
+  </div>
 </div>
 
-<dialog id="agentDlg"><div class="dh"><h3 id="agTitle">Agen</h3><button class="x" type="button" data-close aria-label="Tutup">×</button></div><div class="db" id="agBody"></div></dialog>
+<!-- ============ PANEL (portofolio / copy trade / pengaturan) ============ -->
+<div class="view" id="panelView" hidden>
+  <div class="top"><button class="back" data-back>← Kantor</button><h3 id="panelTitle"></h3></div>
+  <div class="body"><div class="inner" id="panel"></div></div>
+</div>
 
-<dialog id="addDlg">
-  <div class="dh"><h3>Tambah Agen</h3><button class="x" type="button" data-close aria-label="Tutup">×</button></div>
-  <form class="db" id="addForm">
-    <label>Nama agen<input id="fName" required maxlength="40" placeholder="mis. Promo Tiket Jepang"></label>
-    <label>Tugasnya apa? (tulis bebas)<textarea id="fTask" required maxlength="3000" placeholder="mis. Cek harga tiket CGK–Tokyo 21 Jan 2027 untuk 3 orang, kabari kalau ada di bawah Rp6 juta per orang."></textarea></label>
-    <div class="two">
-      <label>Kapan jalan<select id="fWhen"><option value="harian">Setiap hari</option><option value="mingguan">Setiap minggu</option><option value="tiap_n_jam">Setiap beberapa jam</option><option value="sekali">Sekali saja</option><option value="manual">Hanya saat saya minta</option></select></label>
-      <label id="lJam">Jam (WIB)<select id="fJam"></select></label>
-    </div>
-    <div class="two">
-      <label id="lHari">Hari<select id="fHari"><option value="senin">Senin</option><option value="selasa">Selasa</option><option value="rabu">Rabu</option><option value="kamis">Kamis</option><option value="jumat">Jumat</option><option value="sabtu">Sabtu</option><option value="minggu">Minggu</option></select></label>
-      <label id="lN">Setiap berapa jam<select id="fN"><option>2</option><option>3</option><option>4</option><option selected>6</option><option>12</option></select></label>
-      <label id="lTgl">Tanggal<input id="fTgl" type="date"></label>
-    </div>
-    <div class="two">
-      <label>Ruangan<select id="fRoom"></select></label>
-      <label>Kabari ke Telegram<select id="fKabari"><option value="selalu">Setiap kali jalan</option><option value="penting">Hanya kalau penting</option><option value="tidak">Tidak usah</option></select></label>
-    </div>
-    <p class="note">Agen baru memakai Gemini + pencarian Google. Mau langsung dicoba? Setelah disimpan, buka agennya lalu tekan "Jalankan sekarang".</p>
-    <div id="addMsg" hidden></div>
-    <button class="btn" type="submit" id="addSubmit">Simpan agen</button>
-  </form>
-</dialog>
+<!-- ============ APLIKASI ============ -->
+<div class="view" id="frameView" hidden><iframe id="frame" title="Aplikasi"></iframe></div>
+<button class="floatback" id="frameBack" type="button" hidden>← Kantor</button>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const p2=x=>String(x).padStart(2,"0");
-const HARI=["minggu","senin","selasa","rabu","kamis","jumat","sabtu"], HR=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
-const nowWIB=()=>{const d=new Date();return new Date(d.getTime()+d.getTimezoneOffset()*6e4+7*36e5)};
-const ROOMS=[
- {id:"lap",name:"Ruang Kepala Kantor",note:"jadwal & Telegram",wall:"#2e2940"},
- {id:"inv",name:"Ruang Investasi",note:"saham & portofolio",wall:"#22384f"},
- {id:"lp",name:"Ruang Crypto & LP",note:"pasar & alert",wall:"#1f3d34"},
- {id:"bis",name:"Ruang Bisnis",note:"agen baru & ide",wall:"#3d321d"},
- {id:"kon",name:"Ruang Kontrol",note:"risiko & keamanan",wall:"#3d2424"}];
-const SHIRTS=["#3f7cc4","#2f9e74","#c58b2b","#a34848","#6e5aa8","#2d6a8a","#d9622b","#5aa38a"],HAIRS=["#2a1d14","#5a3b22","#111","#8a8f99","#b4532a"],SKINS=["#e0b48a","#c99a72","#e8c19c","#d4a27a","#b98560"];
-const hash=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
-const look=id=>{const h=hash(id);return{shirt:SHIRTS[h%8],hair:HAIRS[(h>>3)%5],skin:SKINS[(h>>6)%5],tie:h%3===0?"#f2c14e":null}};
-const BLOK=["private key","seed phrase","password","transfer dana","beli otomatis","jual otomatis"];
-
-let cfg=null,cfgSha=null,state={},running=false;
 const S={get(k,d){try{return localStorage.getItem("km_"+k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem("km_"+k,v)}catch(e){}},del(k){try{localStorage.removeItem("km_"+k)}catch(e){}}};
-
-/* ---------- GitHub API ---------- */
-const repo=()=>S.get("repo","AnthonyLimas/Anthony-Office"), dir=()=>S.get("dir","Kantor Mandiri");
+const repo=()=>S.get("repo","AnthonyLimas/Anthony-Office");
 const enc=p=>p.split("/").map(encodeURIComponent).join("/");
-async function gh(path,opt={}){
-  const r=await fetch("https://api.github.com"+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+S.get("tok",""),"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
-  if(r.status===204)return null;
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error(d.message||("GitHub "+r.status));e.status=r.status;throw e}
-  return d;
-}
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-const b64e=s=>{const b=new TextEncoder().encode(s);let o="";for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
-async function getFile(name){const d=await gh(`/repos/${repo()}/contents/${enc(dir()+"/"+name)}?ref=main`);return{text:b64d(d.content),sha:d.sha}}
-async function putFile(name,text,sha,msg){return gh(`/repos/${repo()}/contents/${enc(dir()+"/"+name)}`,{method:"PUT",body:JSON.stringify({message:msg,content:b64e(text),sha,branch:"main"})})}
-async function saveCfg(fn,msg){
-  for(let i=0;i<2;i++){
-    try{const f=await getFile("agents.json");const c=JSON.parse(f.text);fn(c);const r=await putFile("agents.json",JSON.stringify(c,null,2)+"\n",f.sha,msg);cfg=c;cfgSha=r.content.sha;render();return}
-    catch(e){if(i===1||![409,422].includes(e.status))throw e}
-  }
-}
-async function dispatch(ids){return gh(`/repos/${repo()}/actions/workflows/kantor.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:"main",inputs:{jalankan:ids}})})}
-
-/* ---------- jadwal ---------- */
-function slot(j,t){
-  const base=new Date(t);base.setMinutes(0,0,0);
-  if(j.tipe==="tiap_jam")return base;
-  if(j.tipe==="tiap_n_jam"){const n=Math.max(1,+j.n||6);base.setHours(base.getHours()-base.getHours()%n);return base}
-  if(["harian","jam_list","mingguan"].includes(j.tipe)){
-    const jams=(j.tipe==="jam_list"?j.jam:[j.jam]).map(Number).sort((a,b)=>b-a);
-    for(let d=0;d<8;d++){const day=new Date(base);day.setDate(day.getDate()-d);
-      if(j.tipe==="mingguan"&&HARI[day.getDay()]!==j.hari)continue;
-      for(const h of jams){const s=new Date(day);s.setHours(h);if(s<=t)return s}}
-    return null}
-  if(j.tipe==="sekali"){const s=new Date(j.tanggal+"T"+p2(j.jam||8)+":00:00");return s<=t?s:null}
-  return null}
-function nextRun(j,t){for(let h=1;h<=24*8;h++){const c=new Date(t);c.setMinutes(0,0,0);c.setHours(c.getHours()+h);const s=slot(j,c);if(s&&+s===+c&&s>t)return s}return null}
-function teks(j){
-  if(j.tipe==="harian")return "Setiap hari jam "+p2(j.jam);
-  if(j.tipe==="mingguan")return "Setiap "+j.hari[0].toUpperCase()+j.hari.slice(1)+" jam "+p2(j.jam);
-  if(j.tipe==="jam_list")return "Setiap hari jam "+j.jam.map(p2).join(", ");
-  if(j.tipe==="tiap_jam")return "Setiap jam";
-  if(j.tipe==="tiap_n_jam")return "Setiap "+j.n+" jam";
-  if(j.tipe==="sekali")return "Sekali, "+j.tanggal+" jam "+p2(j.jam||8);
-  return "Hanya saat diminta"}
-const TIPE={portofolio:"Hitung portofolio (tanpa AI)",ai:"Gemini + Google Search",pasar:"Alarm harga (tanpa AI)",alertlp:"Filter anti-rug (tanpa AI)"};
-const fmt=iso=>{if(!iso)return"";const d=new Date(iso);if(isNaN(d))return esc(iso);const w=new Date(d.getTime()+d.getTimezoneOffset()*6e4+7*36e5);return HR[w.getDay()]+" "+w.getDate()+"/"+(w.getMonth()+1)+" "+p2(w.getHours())+"."+p2(w.getMinutes())};
-
-/* ---------- pixel ---------- */
-const BODY=["..hhhhhh..",".hhhhhhhh.",".hssssssh.",".sseesees.",".ssssssss.","..ssmmss..","...ssss...",".bbbttbbb.","bbbbttbbbb","bbbbbbbbbb"];
-function person(g,x,y,lk,pose,f){const col={h:lk.hair,s:lk.skin,e:pose==="sleep"?lk.skin:"#141414",m:"#b5655a",b:lk.shirt,t:lk.tie||lk.shirt};
-  const dy=pose==="sleep"?2:(pose==="work"&&f%2?1:0);
-  BODY.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch===".")return;g.fillStyle=col[ch];g.fillRect(x+xx,y+yy+(yy<7?dy:0),1,1)}));
-  if(pose==="sleep"){g.fillStyle="#141414";g.fillRect(x+3,y+5,1,1);g.fillRect(x+6,y+5,1,1)}}
-function desk(g,x,y,glow){g.fillStyle="#56606e";g.fillRect(x+1,y,12,7);g.fillStyle="#2a3340";g.fillRect(x+2,y+1,10,5);g.fillStyle=glow;g.fillRect(x+3,y+2,8,3);g.fillStyle="#8a5a35";g.fillRect(x-2,y+7,18,2);g.fillRect(x-1,y+9,1,5);g.fillRect(x+14,y+9,1,5)}
-const scenes=[];
-function draw(sc,f){const{cv,room,list}=sc,g=cv.getContext("2d"),W=cv.width,H=cv.height;
-  g.fillStyle=room.wall;g.fillRect(0,0,W,16);g.fillStyle="#0d1622";g.fillRect(6,3,16,9);g.fillStyle="#f6f0c8";g.fillRect(9,5,1,1);g.fillRect(17,4,1,1);g.fillRect(13,8,1,1);
-  for(let y=16;y<H;y+=4)for(let x=0;x<W;x+=4){g.fillStyle=((x+y)/4)%2?"#1a2532":"#16202c";g.fillRect(x,y,4,4)}
-  g.fillStyle="#7a4b2a";g.fillRect(W-14,H-12,6,6);g.fillStyle="#3f9a5a";g.fillRect(W-16,H-20,10,8);
-  list.forEach((a,i)=>{const x=28+i*26,y=20,on=a.aktif,busy=running&&on;
-    person(g,x+2,y+2,look(a.id),on?"work":"sleep",f);desk(g,x,y+8,on?(f%2?"#4fa3d9":"#3b8ec4"):"#1d2a38");
-    if(!on){const z=f%3;g.fillStyle="#cfd8e3";g.fillRect(x+10+z,y-2-z,2,1);g.fillRect(x+11+z,y-1-z,1,1);g.fillRect(x+10+z,y-z,2,1)}
-    else{g.fillStyle=busy&&f%2?"#ffffff":"#f2c14e";g.fillRect(x+15,y+7,2,1)}})}
-
-function agentsAll(){const k={id:"kepala",nama:"Kepala Kantor",ruang:"lap",tipe:"jadwal",jadwal:{tipe:"tiap_jam"},aktif:true,keterangan:"Jalan tiap jam di GitHub: membaca perintah Telegram, menjalankan agen yang jatuh tempo, menyimpan status.",_virtual:true};
-  return [k,...(cfg?.agen||[])]}
-function render(){
-  const el=$("rooms");el.innerHTML="";scenes.length=0;const all=agentsAll();
-  ROOMS.forEach(r=>{
-    const list=all.filter(a=>(ROOMS.some(x=>x.id===a.ruang)?a.ruang:"bis")===r.id);
-    if(!list.length&&!["inv","lp","bis"].includes(r.id))return;
-    const art=document.createElement("article");art.className="room";art.style.borderColor=r.wall;
-    const W=Math.max(120,28+list.length*26+22),H=44;
-    art.innerHTML=`<h2 style="background:${r.wall}">${esc(r.name)}<small>${esc(r.note)}</small></h2>
-      <div class="scene"><canvas width="${W}" height="${H}" aria-hidden="true"></canvas>${list.map((a,i)=>`<button class="hit" type="button" data-ag="${esc(a.id)}" aria-label="${esc(a.nama)}" style="left:${(28+i*26-2)/W*100}%;width:${22/W*100}%"></button>`).join("")}</div>
-      <div class="list">${list.length?list.map(a=>`<button class="row" type="button" data-ag="${esc(a.id)}"><span class="t"><b>${esc(a.nama)}</b><span>${esc(teks(a.jadwal||{}))}</span></span><span class="pill ${a.aktif?"on":"off"}">${a.aktif?"Aktif":"Tidur"}</span></button>`).join(""):`<p class="empty">Belum ada agen. Tekan + Tambah Agen.</p>`}</div>`;
-    el.appendChild(art);const sc={cv:art.querySelector("canvas"),room:r,list};scenes.push(sc);draw(sc,0)});
-  const ag=cfg?.agen||[],on=ag.filter(a=>a.aktif).length;
-  $("stats").innerHTML=`<div class="stat"><b>${ag.length}</b><span>agen</span></div><div class="stat"><b>${on}</b><span>aktif</span></div><div class="stat"><b>${ag.length-on}</b><span>tidur</span></div><div class="stat"><b>${(cfg?.alert_harga||[]).length}</b><span>alert harga</span></div>`;
-  if(!$("fRoom").options.length)$("fRoom").innerHTML=ROOMS.filter(r=>r.id!=="lap").map(r=>`<option value="${r.id}"${r.id==="bis"?" selected":""}>${esc(r.name)}</option>`).join("");
-}
-
-/* ---------- muat ---------- */
-async function load(){
-  $("sync").className="sync";$("sync").textContent="Memuat kantor…";
-  try{
-    const [a,s,runs]=await Promise.all([getFile("agents.json"),getFile("state.json").catch(()=>({text:"{}"})),gh(`/repos/${repo()}/actions/runs?per_page=1`).catch(()=>null)]);
-    cfg=JSON.parse(a.text);cfgSha=a.sha;state=JSON.parse(s.text||"{}");
-    const r=runs?.workflow_runs?.[0];running=!!r&&r.status!=="completed";
-    $("sync").textContent=(state.cek_terakhir?"Terakhir dicek "+fmt(state.cek_terakhir)+" WIB":"Belum pernah jalan")+(running?" · sedang bekerja sekarang…":r?` · run terakhir ${r.conclusion==="success"?"berhasil":r.conclusion==="failure"?"GAGAL":r.conclusion||""}`:"");
-    render();
-    if(running)setTimeout(load,20000);
-  }catch(e){
-    $("sync").className="sync err";
-    $("sync").textContent=e.status===401?"Token ditolak GitHub. Putuskan lalu sambungkan ulang dengan token baru.":e.status===404?"Repo atau folder tidak ditemukan. Cek nama repo/folder (putuskan lalu sambungkan ulang).":"Gagal memuat: "+e.message;
-  }
-}
-
-/* ---------- detail agen ---------- */
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ag]");if(b)openAgent(b.dataset.ag)});
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
-document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const usd=n=>"US$"+(+n).toLocaleString("en-US",{maximumFractionDigits:2});
 function msgIn(box,t,err){box.hidden=false;box.className="msg"+(err?" err":"");box.textContent=t}
 
-function openAgent(id){
-  const a=agentsAll().find(x=>x.id===id);if(!a)return;const t=nowWIB(),nb=a.aktif&&!a._virtual?nextRun(a.jadwal||{},t):null;
-  const last=state.terakhir?.[id],hasil=state.hasil?.[id];
-  $("agTitle").textContent=a.nama;
-  $("agBody").innerHTML=`<p>${esc(a.keterangan||"")}</p>
-   <dl class="kv"><dt>Status</dt><dd><span class="pill ${a.aktif?"on":"off"}">${a.aktif?"Aktif":"Tidur"}</span></dd>
-   <dt>Jadwal</dt><dd>${esc(teks(a.jadwal||{}))}</dd><dt>Cara kerja</dt><dd>${esc(TIPE[a.tipe]||"Penjadwal kantor")}</dd>
-   ${nb?`<dt>Berikutnya</dt><dd>${HR[nb.getDay()]} ${nb.getDate()}/${nb.getMonth()+1} sekitar jam ${p2(nb.getHours())}</dd>`:""}
-   ${last?`<dt>Terakhir jalan</dt><dd>${fmt(last)}${hasil?" · "+esc(hasil):""}</dd>`:a._virtual&&state.cek_terakhir?`<dt>Terakhir jalan</dt><dd>${fmt(state.cek_terakhir)}</dd>`:""}</dl>
-   ${a.tugas?`<details><summary>Lihat tugas lengkap</summary><p class="lap">${esc(a.tugas)}</p></details>`:""}
-   <div id="lapBox"></div>
-   <div class="btns">${a._virtual?`<button class="btn" id="bRun" type="button">▶ Jalankan kantor sekarang</button>`:
-     `<button class="btn" id="bRun" type="button">▶ Jalankan sekarang</button><button class="btn ghost" id="bTog" type="button">${a.aktif?"💤 Jeda":"🟢 Nyalakan"}</button><button class="btn ghost" id="bLap" type="button">📄 Laporan terakhir</button><button class="btn danger" id="bDel" type="button">Hapus</button>`}</div>
-   <div id="agMsg" hidden></div>`;
-  const m=$("agMsg");
-  $("bRun").onclick=async e=>{e.target.disabled=true;try{await dispatch(a._virtual?"":id);msgIn(m,"Mulai bekerja. Hasilnya masuk ke Telegram dalam ±1–2 menit.");running=true;setTimeout(load,8000)}catch(err){msgIn(m,"Gagal menjalankan: "+err.message,1)}e.target.disabled=false};
-  if(a._virtual)return void $("agentDlg").showModal();
-  $("bTog").onclick=async e=>{e.target.disabled=true;try{await saveCfg(c=>{const x=c.agen.find(z=>z.id===id);if(x)x.aktif=!x.aktif},(a.aktif?"jeda ":"nyalakan ")+id+" dari HP");$("agentDlg").close()}catch(err){msgIn(m,"Gagal menyimpan: "+err.message,1);e.target.disabled=false}};
-  $("bLap").onclick=async e=>{e.target.disabled=true;try{const f=await getFile("data/laporan/"+id+".txt");$("lapBox").innerHTML=`<p class="lap">${esc(f.text)}</p>`}catch(err){$("lapBox").innerHTML=`<p class="note">${err.status===404?"Belum ada laporan tersimpan untuk agen ini.":"Gagal memuat: "+esc(err.message)}</p>`}e.target.disabled=false};
-  let siap=false;$("bDel").onclick=async e=>{if(!siap){siap=true;e.target.textContent="Tekan lagi untuk menghapus";return}e.target.disabled=true;try{await saveCfg(c=>{c.agen=c.agen.filter(z=>z.id!==id)},"hapus "+id+" dari HP");$("agentDlg").close()}catch(err){msgIn(m,"Gagal menghapus: "+err.message,1);e.target.disabled=false}};
-  $("agentDlg").showModal();
+/* ---------- GitHub ---------- */
+async function gh(path,opt={},raw){
+  const r=await fetch("https://api.github.com"+path,{...opt,headers:{"Accept":raw?"application/vnd.github.raw":"application/vnd.github+json","Authorization":"Bearer "+S.get("tok",""),"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(r.status===204)return null;
+  if(!r.ok){const d=await r.json().catch(()=>({}));const e=new Error(d.message||("GitHub "+r.status));e.status=r.status;throw e}
+  return raw?r.text():r.json();
+}
+const rawFile=p=>gh(`/repos/${repo()}/contents/${enc(p)}?ref=main`,{},true);
+async function cached(key,fetcher){            // jaringan dulu, kalau gagal pakai salinan terakhir (bisa offline)
+  let c=null;try{c=await caches.open("kantor-anthony")}catch(e){}
+  try{const t=await fetcher();if(c)c.put(new Request("/__c/"+key),new Response(t));return t}
+  catch(e){if(c){const m=await c.match("/__c/"+key);if(m)return m.text()}throw e}
+}
+let CFG=null;
+async function cfg(){if(CFG)return CFG;CFG=JSON.parse(await cached("cfg",()=>rawFile("Aplikasi/kantor-anthony.json")));return CFG}
+
+/* ---------- navigasi ---------- */
+const views=["chatView","panelView","frameView"];
+function show(id){views.forEach(v=>$(v).hidden=v!==id);$("home").hidden=!!id;$("frameBack").hidden=id!=="frameView";if(id)history.pushState({v:id},"");}
+function home(){views.forEach(v=>$(v).hidden=true);$("frameBack").hidden=true;$("frame").srcdoc="";$("home").hidden=false;window.scrollTo(0,0)}
+addEventListener("popstate",home);
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>history.back());
+$("frameBack").onclick=()=>history.back();
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function go(k){
+  if(k==="dokter"||k==="designer")return openChat(k);
+  if(k==="porto")return openPorto();
+  if(k==="kantor")return location.href="kantor.html";
+  if(k.startsWith("app:"))return openApp(k.slice(4));
+  if(k.startsWith("ct:"))return openCT(k.slice(3));
 }
 
-/* ---------- tambah agen ---------- */
-$("fJam").innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}"${h===8?" selected":""}>${p2(h)}.00</option>`).join("");
-const syncF=()=>{const w=$("fWhen").value;$("lJam").hidden=!["harian","mingguan","sekali"].includes(w);$("lHari").hidden=w!=="mingguan";$("lN").hidden=w!=="tiap_n_jam";$("lTgl").hidden=w!=="sekali"};
-$("fWhen").addEventListener("change",syncF);syncF();
-try{const d=JSON.parse(S.get("draft","null"));if(d){$("fName").value=d.n||"";$("fTask").value=d.t||""}}catch(e){}
-["fName","fTask"].forEach(i=>$(i).addEventListener("input",()=>S.set("draft",JSON.stringify({n:$("fName").value,t:$("fTask").value}))));
-$("addBtn").onclick=()=>{$("addMsg").hidden=true;$("addSubmit").disabled=false;const d=nowWIB();d.setDate(d.getDate()+1);$("fTgl").value=d.toISOString().slice(0,10);$("addDlg").showModal()};
-$("addForm").addEventListener("submit",async e=>{
-  e.preventDefault();const m=$("addMsg"),nama=$("fName").value.trim(),tugas=$("fTask").value.trim(),w=$("fWhen").value,jam=+$("fJam").value;
-  if(BLOK.some(k=>tugas.toLowerCase().includes(k)))return msgIn(m,"Ditolak: agen tidak boleh memegang kunci/password atau mengeksekusi transaksi.",1);
-  const jadwal=w==="harian"?{tipe:"harian",jam}:w==="mingguan"?{tipe:"mingguan",hari:$("fHari").value,jam}:w==="tiap_n_jam"?{tipe:"tiap_n_jam",n:+$("fN").value}:w==="sekali"?{tipe:"sekali",tanggal:$("fTgl").value,jam}:{tipe:"manual"};
-  $("addSubmit").disabled=true;
-  try{let newId;
-    await saveCfg(c=>{const base=nama.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,24)||"agen";newId=base;let n=2;while(c.agen.some(a=>a.id===newId))newId=base+"-"+n++;
-      c.agen.push({id:newId,nama,ruang:$("fRoom").value,tipe:"ai",jadwal,aktif:true,kabari:$("fKabari").value,keterangan:tugas.slice(0,120),tugas})},"tambah agen "+nama+" dari HP");
-    S.del("draft");$("addForm").reset();syncF();$("addDlg").close();openAgent(newId);msgIn($("agMsg"),"✅ Agen tersimpan ("+teks(jadwal)+"). Tekan ▶ untuk mencoba sekarang.");
-  }catch(err){msgIn(m,"Gagal menyimpan: "+err.message,1);$("addSubmit").disabled=false}
-});
+/* ---------- aplikasi pribadi (dibaca dari repo private, disimpan untuk offline) ---------- */
+const APPS={juru:"juru-bahasa.html",mtag:"monster-tag.html",msaku:"monster-saku.html",smash:"smash.html",porto:"portofolio-saham.html",dokter:"dokter-offline.html",ely:"elysium-radar.html"};
+async function openApp(k){
+  const name=APPS[k];show("frameView");const f=$("frame");
+  f.srcdoc=`<body style="background:#121a24;color:#e9eef3;font:16px system-ui;display:grid;place-items:center;height:90vh">Membuka…</body>`;
+  if(k==="juru"){const g=S.get("gem","");try{if(g&&!localStorage.getItem("jb_gkey"))localStorage.setItem("jb_gkey",JSON.stringify(g))}catch(e){}}
+  try{const html=await cached("app/"+name,()=>rawFile("Aplikasi/"+name));f.srcdoc=html}
+  catch(e){f.srcdoc=`<body style="background:#121a24;color:#e9eef3;font:16px system-ui;padding:24px">Aplikasi belum bisa dibuka: ${esc(e.status===404?"file "+name+" belum ada di folder Aplikasi di GitHub":e.message)}.</body>`}
+}
+
+/* ---------- Agen AI (Gemini) ---------- */
+const AG={
+ dokter:{title:"🩺 Dokter",hello:"Halo, saya Dokter 24H. Ceritakan keluhannya: siapa yang sakit (umur, berat badan), gejalanya apa, sejak kapan, obat yang sudah diminum. Boleh kirim foto (luka, ruam, obat) atau hasil lab.",
+  chips:["Demam anak","Batuk pilek","Baca hasil lab","Cek obat ini aman?","Mode offline"],
+  sys:`Kamu "Dokter 24H", asisten kesehatan pribadi keluarga Anthony (Indonesia). Jawab dalam Bahasa Indonesia yang hangat, jelas, dan ringkas untuk layar HP.
+Cara kerja:
+- Jika data kurang (umur, berat badan untuk anak, lama gejala, suhu, obat yang sudah diminum, penyakit/alergi yang ada), tanyakan dulu maksimal 3 pertanyaan singkat.
+- Berikan: kemungkinan penyebab (urut dari yang paling mungkin, sebut seberapa yakin), yang bisa dilakukan di rumah, obat bebas yang umum di Indonesia beserta aturan pakai sesuai label/berat badan (anak: dosis per kg dan sarankan cek label), yang harus dihindari, dan kapan harus ke dokter.
+- TANDA BAHAYA (nyeri dada, sesak berat, gejala stroke, perdarahan hebat, kejang, penurunan kesadaran, dehidrasi berat, demam bayi <3 bulan, tanda syok/DBD fase kritis, pikiran bunuh diri): katakan di baris PERTAMA untuk segera ke IGD / telepon 119.
+- Untuk foto/hasil lab: jelaskan angka yang di luar normal dan artinya.
+- Jujur: kamu tidak bisa memeriksa langsung; diagnosis pasti dari dokter. Jangan mengarang. Obat keras/antibiotik hanya dengan resep dokter.`},
+ designer:{title:"🎨 Designer",hello:"Halo, saya Designer 24H. Kirim foto/gambar lalu tulis maunya apa — misalnya \"jadikan foto produk latar putih\", \"bikin caption TikTok\", \"ide konten untuk warung ini\". Nyalakan 🖼️ Edit gambar kalau mau saya ubah fotonya langsung.",
+  chips:["🖼️ Edit gambar","Caption TikTok/IG","Ide konten","Hook video 3 detik","Kritik desain ini"],
+  sys:`Kamu "Designer 24H": desainer grafis, editor foto/video, dan content creator pribadi Anthony (Indonesia; bisnis media kuliner lokal Gading Serpong/BSD/Alam Sutera, juga konten pribadi). Jawab dalam Bahasa Indonesia, praktis dan siap pakai.
+- Saat diberi foto: nilai cepat (komposisi, cahaya, warna), lalu beri langkah edit konkret (angka exposure/kontras/warna, crop, rasio 9:16/1:1/4:5), atau jika diminta, hasilkan gambarnya.
+- Konten: caption siap tempel (hook kuat, emoji secukupnya, hashtag lokal relevan), ide video dengan urutan shot & durasi, teks hook 3 detik, rekomendasi musik bergaya (tanpa menyalin lirik).
+- Untuk edit video panjang/klip otomatis, ingatkan bahwa program Designer 24H di laptop (folder Agen edit foto dan video) bisa memprosesnya.
+- Jangan memakai karakter/brand milik orang lain dalam gambar.`}
+};
+let cur=null,pend=[],imgMode=false;
+const HKEY=k=>"chat_"+k;
+function hist(k){try{return JSON.parse(S.get(HKEY(k),"[]"))}catch(e){return[]}}
+function saveHist(k,h){const slim=h.slice(-30).map(m=>({r:m.r,t:m.t,img:m.r==="ai"?m.img:undefined}));S.set(HKEY(k),JSON.stringify(slim).length<1.5e6?JSON.stringify(slim):JSON.stringify(slim.map(m=>({r:m.r,t:m.t}))))}
+function openChat(k){
+  cur=k;pend=[];imgMode=false;const a=AG[k];$("chatTitle").textContent=a.title;
+  $("chips").innerHTML=a.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>chip(c));
+  renderChat();show("chatView");
+  if(!S.get("gem",""))addSys("Kunci Gemini belum diisi. Ketuk ⋯ › Pengaturan untuk mengisinya (gratis dari aistudio.google.com).");
+}
+function chip(c){const t=c.textContent;
+  if(t==="Mode offline")return openApp("dokter");
+  if(t.startsWith("🖼️")){imgMode=!imgMode;c.classList.toggle("on",imgMode);return}
+  $("txt").value=t==="Baca hasil lab"?"Tolong bacakan hasil lab ini (foto terlampir).":t==="Cek obat ini aman?"?"Obat di foto ini untuk apa, aturan pakainya, dan aman tidak untuk saya?":t+": ";$("txt").focus()}
+function bubble(m){const d=document.createElement("div");d.className="b "+(m.r==="me"?"me":"ai");d.textContent=m.t||"";
+  (m.img||[]).forEach(src=>{const i=document.createElement("img");i.src=src;d.appendChild(i);if(m.r==="ai"){const a=document.createElement("a");a.href=src;a.download="designer24h.png";a.className="dl";a.textContent="⬇ Simpan gambar";d.appendChild(a)}});
+  $("chat").appendChild(d);$("chat").scrollTop=1e9;return d}
+function renderChat(){$("chat").innerHTML="";bubble({r:"ai",t:AG[cur].hello});hist(cur).forEach(bubble)}
+function addSys(t){bubble({r:"ai",t})}
+$("chatMore").onclick=()=>{if(confirm("Hapus riwayat percakapan ini?\n(OK = hapus, Batal = buka Pengaturan)")){S.del(HKEY(cur));renderChat()}else openSettings()};
+$("attach").onclick=()=>$("file").click();
+const toB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsDataURL(f)});
+async function shrink(f){if(!f.type.startsWith("image/"))return toB64(f);const u=await toB64(f);const im=new Image();await new Promise(r=>{im.onload=r;im.src=u});
+  const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));if(s===1&&f.size<1.5e6)return u;const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.88)}
+$("file").onchange=async e=>{for(const f of e.target.files)pend.push(await shrink(f));e.target.value="";$("thumbs").innerHTML=pend.map(u=>u.startsWith("data:image")?`<img src="${u}" alt="">`:`<span class="chip">📄 PDF</span>`).join("")};
+$("txt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();send()}});
+$("send").onclick=send;
+const part=u=>{const[h,d]=u.split(",");return{inline_data:{mime_type:h.slice(5).split(";")[0],data:d}}};
+async function gemini(model,body){
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":S.get("gem","")},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error?.message||("Gemini "+r.status));e.status=r.status;throw e}return d}
+async function send(){
+  const t=$("txt").value.trim();if(!t&&!pend.length)return;if(!S.get("gem",""))return addSys("Isi dulu kunci Gemini di Pengaturan (⋯).");
+  const h=hist(cur),me={r:"me",t,img:pend.slice()};bubble(me);$("txt").value="";$("thumbs").innerHTML="";const imgs=pend;pend=[];
+  const wait=bubble({r:"ai",t:"…"});$("send").disabled=true;
+  const contents=h.slice(-12).map(m=>({role:m.r==="me"?"user":"model",parts:[{text:m.t||"(gambar)"}]}));
+  contents.push({role:"user",parts:[{text:t||"Lihat lampiran."},...imgs.map(part)]});
+  const body={system_instruction:{parts:[{text:AG[cur].sys}]},contents,generationConfig:{temperature:.5}};
+  const models=imgMode?[S.get("gimg","gemini-2.5-flash-image"),"gemini-2.0-flash-preview-image-generation"]:[S.get("gmodel",""),"gemini-flash-latest","gemini-4-hydrogen","gemini-2.5-flash"].filter(Boolean);
+  if(imgMode)body.generationConfig.responseModalities=["TEXT","IMAGE"];
+  let out=null,err=null;
+  for(const m of [...new Set(models)]){try{const d=await gemini(m,body);out=d;if(!imgMode)S.set("gmodel",m);break}catch(e){err=e;if(![400,404].includes(e.status)||e.status===400&&!/model|not found|support/i.test(e.message))break}}
+  wait.remove();$("send").disabled=false;
+  if(!out){addSys(err?.status===429?"Kuota Gemini sedang habis, coba lagi sebentar lagi.":(err?.status===400||err?.status===403)&&/key|API/i.test(err.message)?"Kunci Gemini ditolak. Cek lagi di Pengaturan.":imgMode?"Model edit gambar tidak tersedia untuk kunci ini. Matikan 🖼️ Edit gambar untuk saran edit tertulis.":"Gagal: "+(err?.message||"tidak ada jawaban"));return}
+  const parts=out.candidates?.[0]?.content?.parts||[];
+  const ai={r:"ai",t:parts.filter(p=>p.text).map(p=>p.text).join("\n").replace(/\*\*(.+?)\*\*/g,"$1").replace(/^#+\s*/gm,"").trim(),img:parts.filter(p=>p.inlineData||p.inline_data).map(p=>{const x=p.inlineData||p.inline_data;return"data:"+(x.mimeType||x.mime_type)+";base64,"+x.data})};
+  if(!ai.t&&!ai.img.length)ai.t="(Tidak ada jawaban. Coba ulangi dengan kata lain.)";
+  bubble(ai);h.push({r:"me",t:t+(imgs.length?" [lampiran]":"")},ai);saveHist(cur,h);
+}
+
+/* ---------- Portofolio ---------- */
+async function openPorto(){
+  $("panelTitle").textContent="📈 Portofolio";$("panel").innerHTML=`<p class="note">Memuat…</p>`;show("panelView");
+  try{
+    const d=JSON.parse(await cached("porto",()=>rawFile("Kantor Mandiri/portfolio.json")));
+    const k=d.kurs_usd_idr||16000;
+    const saham=Object.entries(d.saham||{}).map(([c,q])=>[c,q*(d.harga_saham_terakhir?.[c]||0)]).sort((a,b)=>b[1]-a[1]);
+    const crypto=Object.entries(d.crypto||{}).map(([c,x])=>[c,x.jumlah*(x.tetap||x.harga_terakhir||0)*k]);
+    const man=Object.entries(d.manual_usd||{}).map(([c,v])=>[c,v*k]);
+    const kas=Object.entries(d.kas_idr||{});
+    const sum=a=>a.reduce((s,x)=>s+x[1],0),tS=sum(saham),tC=sum(crypto)+sum(man),tK=sum(kas),tot=tS+tC+tK;
+    let riw=[];try{riw=(await cached("riw",()=>rawFile("Kantor Mandiri/data/riwayat.csv"))).trim().split("\n").slice(1).map(l=>l.split(","))}catch(e){}
+    const prev=riw.length>1?+riw[riw.length-2][1]:null,last=riw.length?riw[riw.length-1]:null;
+    const chg=last&&prev?(+last[1]-prev):null;
+    const rows=(a,f)=>a.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="n">${f?f(v):rp(v)}</td></tr>`).join("");
+    $("panel").innerHTML=`
+     <div class="card"><p class="note">Total kekayaan (harga terakhir${last?" · "+esc(last[0]):""})</p><div class="big">${rp(tot)}</div>
+      ${chg!=null?`<p class="${chg>=0?"up":"down"}">${chg>=0?"▲":"▼"} ${rp(Math.abs(chg))} dari hari sebelumnya</p>`:""}
+      <div class="kv"><span>Saham</span><span>${rp(tS)} · ${(tS/tot*100).toFixed(0)}%</span><span>Crypto, LP & copy trade</span><span>${rp(tC)} · ${(tC/tot*100).toFixed(0)}%</span><span>Kas & deposito</span><span>${rp(tK)} · ${(tK/tot*100).toFixed(0)}%</span><span>Kurs USD</span><span>${rp(k)}</span></div>
+      <div class="btns"><button class="btn" id="pUpd" type="button">↻ Update harga sekarang</button><button class="btn ghost" id="pApp" type="button">📊 Detail saham per akun</button></div><div id="pMsg" hidden></div></div>
+     <div class="card"><b>Laporan terakhir</b><div id="pLap" class="note">Memuat…</div></div>
+     <div class="card"><b>Crypto & copy trade</b><table>${rows(crypto)}${rows(man)}</table></div>
+     <div class="card"><b>Saham</b><table>${rows(saham)}</table><p class="note">Ubah jumlah saham lewat Telegram: /ubah KODE JUMLAH</p></div>`;
+    $("pApp").onclick=()=>openApp("porto");
+    $("pUpd").onclick=async e=>{e.target.disabled=true;try{await gh(`/repos/${repo()}/actions/workflows/kantor.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:"main",inputs:{jalankan:"portofolio"}})});msgIn($("pMsg"),"Sedang menghitung… hasil masuk Telegram ±2 menit, halaman ini menyegarkan diri.");setTimeout(()=>{if(!$("panelView").hidden)openPorto()},150000)}catch(err){msgIn($("pMsg"),"Gagal: "+err.message,1);e.target.disabled=false}};
+    try{$("pLap").outerHTML=`<p class="lap">${esc(await cached("lap-porto",()=>rawFile("Kantor Mandiri/data/laporan/portofolio.txt")))}</p>`}catch(e){$("pLap").textContent="Belum ada laporan."}
+  }catch(e){$("panel").innerHTML=`<div class="card"><p>Gagal memuat portofolio: ${esc(e.message)}</p></div>`}
+}
+
+/* ---------- Copy trade & Elysium ---------- */
+async function openCT(k){
+  const T={rh:"🤖 Copy RH",sol:"☀️ Copy Solana",ely:"🛡️ Elysium"};$("panelTitle").textContent=T[k];$("panel").innerHTML=`<p class="note">Memuat…</p>`;show("panelView");
+  let c={};try{c=(await cfg()).copytrade?.[k]||{}}catch(e){}
+  const pc=matchMedia("(pointer:fine)").matches;
+  const links=(c.links||[]).map(l=>`<a class="btn ghost" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("");
+  $("panel").innerHTML=`<div class="card"><p>${esc(c.info||"")}</p>
+    ${c.nilai?`<div class="kv">${c.nilai.map(x=>`<span>${esc(x[0])}</span><span id="v_${esc(x[1])}">…</span>`).join("")}</div>`:""}
+    <div class="btns">${k==="ely"?`<button class="btn" id="eRadar" type="button">📡 Buka Radar Elysium</button>`:""}${c.lokal?`<a class="btn${k==="ely"?" ghost":""}" href="${esc(c.lokal)}" target="_blank" rel="noopener">🖥️ Buka bot (di laptop)</a>`:""}${links}</div>
+    ${c.lokal&&!pc?`<p class="note">Tombol "Buka bot" hanya jalan di laptop tempat bot menyala. Dari HP, pakai Chrome Remote Desktop/AnyDesk ke laptop.</p>`:""}</div>
+    ${c.aturan?`<div class="card"><b>Aturan</b><p class="lap">${esc(c.aturan)}</p></div>`:""}`;
+  if(k==="ely")$("eRadar").onclick=()=>openApp("ely");
+  (c.nilai||[]).forEach(async([label,id,type,addr])=>{const el=$("v_"+id);try{el.textContent=await walletValue(type,addr)}catch(e){el.textContent="lihat di explorer"}});
+}
+async function walletValue(type,addr){
+  if(type==="rh"){const b="https://robinhoodchain.blockscout.com/api/v2/addresses/"+addr;const a=await (await fetch(b)).json();const t=await (await fetch(b+"/tokens")).json();
+    let v=(+a.coin_balance||0)/1e18*(+a.exchange_rate||0);(t.items||[]).forEach(x=>{if(x.token?.exchange_rate)v+=(+x.value)/10**(+x.token.decimals||0)*(+x.token.exchange_rate)});return usd(v)}
+  if(type==="sol"){const r=await (await fetch("https://api.mainnet-beta.solana.com",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getBalance",params:[addr]})})).json();return (r.result.value/1e9).toFixed(3)+" SOL (+ token & LP: lihat Solscan)"}
+  throw 0}
+
+/* ---------- Pengaturan ---------- */
+function openSettings(){
+  $("panelTitle").textContent="⚙️ Pengaturan";show("panelView");
+  $("panel").innerHTML=`<div class="card">
+   <label>Kunci Gemini<input id="gGem" type="password" autocomplete="off" placeholder="${S.get("gem","")?"(sudah tersimpan — isi untuk mengganti)":"AQ… / AIza…"}"></label>
+   <label>Model teks (kosong = otomatis)<input id="gMod" value="${esc(S.get("gmodel",""))}" placeholder="gemini-flash-latest"></label>
+   <label>Model edit gambar<input id="gImg" value="${esc(S.get("gimg",""))}" placeholder="gemini-2.5-flash-image"></label>
+   <label>Token GitHub<input id="gTok" type="password" autocomplete="off" placeholder="(sudah tersimpan — isi untuk mengganti)"></label>
+   <div class="btns"><button class="btn" id="gSave" type="button">Simpan</button><button class="btn ghost" id="gOut" type="button">Putuskan perangkat ini</button></div><div id="gMsg" hidden></div>
+   <p class="note">Aplikasi yang sudah pernah dibuka tersimpan di perangkat ini dan bisa dibuka tanpa internet.</p></div>`;
+  $("gSave").onclick=()=>{const g=$("gGem").value.trim(),t=$("gTok").value.trim();if(g){S.set("gem",g);try{localStorage.setItem("jb_gkey",JSON.stringify(g))}catch(e){}}if(t)S.set("tok",t);S.set("gmodel",$("gMod").value.trim());S.set("gimg",$("gImg").value.trim());msgIn($("gMsg"),"Tersimpan.")};
+  $("gOut").onclick=()=>{if(confirm("Hapus token & kunci dari perangkat ini?")){["tok","gem"].forEach(S.del);location.reload()}};
+}
+$("setBtn").onclick=openSettings;
 
 /* ---------- setup ---------- */
-$("sSave").onclick=async()=>{S.set("repo",$("sRepo").value.trim());S.set("dir",$("sDir").value.trim());S.set("tok",$("sTok").value.trim());
-  try{await getFile("agents.json");start()}catch(e){S.del("tok");msgIn($("sMsg"),e.status===401?"Token ditolak. Cek lagi tokennya.":e.status===404?"Repo/folder tidak ditemukan, atau token belum diberi akses ke repo ini.":"Gagal: "+e.message,1)}};
-$("logout").onclick=()=>{S.del("tok");location.reload()};
-$("refBtn").onclick=load;
-function start(){$("setup").hidden=true;$("app").hidden=false;$("dock").hidden=false;load()}
+$("sSave").onclick=async()=>{const t=$("sTok").value.trim(),g=$("sGem").value.trim();if(!t)return msgIn($("sMsg"),"Token GitHub wajib diisi.",1);
+  S.set("tok",t);if(g){S.set("gem",g);try{localStorage.setItem("jb_gkey",JSON.stringify(g))}catch(e){}}
+  try{await gh(`/repos/${repo()}`);start()}catch(e){S.del("tok");msgIn($("sMsg"),e.status===401?"Token ditolak GitHub. Cek lagi.":e.status===404?"Token belum diberi akses ke repo Anthony-Office.":"Gagal: "+e.message,1)}};
+function start(){$("setup").hidden=true;$("home").hidden=false;const h=new Date().getHours();$("hello").textContent=(h<11?"Selamat pagi":h<15?"Selamat siang":h<19?"Selamat sore":"Selamat malam")+", Anthony. Ketuk yang mau dipakai."}
 if(S.get("tok",""))start();else $("setup").hidden=false;
-const tick=()=>{const n=nowWIB();$("clock").innerHTML=`WIB <b>${p2(n.getHours())}:${p2(n.getMinutes())}</b> · ${HR[n.getDay()]}`};tick();setInterval(tick,30000);
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){let f=0;setInterval(()=>{f++;scenes.forEach(s=>draw(s,f))},700)}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.get("tok",""))load()});
 }
 </script>
 </body>
